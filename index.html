@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老板好按钮</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f0f0f0;
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: inherit;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    button {
+      font-size: clamp(2rem, 8vw, 4rem);
+      padding: 1.5rem 3rem;
+      border: none;
+      border-radius: 2rem;
+      cursor: pointer;
+      background: #ffce00;
+      color: #222;
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+    }
+
+    .counter {
+      font-size: clamp(1.5rem, 6vw, 3rem);
+      font-weight: 600;
+      color: #222;
+      text-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <button id="bossBtn">老板好</button>
+    <div id="counter" class="counter">点击次数：0</div>
+  </div>
+  <script>
+    const colors = () => `hsl(${Math.floor(Math.random() * 360)}, 80%, 75%)`;
+    const body = document.body;
+    const button = document.getElementById('bossBtn');
+    const counterEl = document.getElementById('counter');
+    let clicks = 0;
+
+    const updateCounter = () => {
+      counterEl.textContent = `点击次数：${clicks}`;
+    };
+
+    button.addEventListener('click', () => {
+      body.style.backgroundColor = colors();
+      clicks += 1;
+      updateCounter();
+    });
+  </script>
+</body>
+</html>
