@@ -206,12 +206,19 @@
     const jumpButton = document.getElementById('jumpButton');
 
     const groundY = canvas.height - 60;
-    const player = { x: 80, y: groundY - 40, width: 40, height: 40, vy: 0 };
+    const player = {
+      x: 80,
+      y: groundY - 46,
+      width: 54,
+      height: 46,
+      vy: 0,
+      hitbox: { offsetX: 10, offsetY: 4, width: 34, height: 42 }
+    };
     const colors = {
       sky: '#1e2530',
       ground: '#0d1016',
       line: '#19202b',
-      player: '#6fffe1',
+      player: '#f2f2f2',
       obstacle: '#ff3b3b'
     };
 
@@ -296,7 +303,12 @@
       });
       obstacles = obstacles.filter((obstacle) => obstacle.x + obstacle.width > -10);
 
-      const playerRect = { x: player.x, y: player.y, w: player.width, h: player.height };
+      const playerRect = {
+        x: player.x + player.hitbox.offsetX,
+        y: player.y + player.hitbox.offsetY,
+        w: player.hitbox.width,
+        h: player.hitbox.height
+      };
       for (const obstacle of obstacles) {
         const collide =
           playerRect.x < obstacle.x + obstacle.width &&
@@ -339,11 +351,27 @@
     }
 
     function renderPlayer() {
+      ctx.save();
+      ctx.translate(player.x, player.y);
       ctx.fillStyle = colors.player;
-      ctx.shadowColor = colors.player;
-      ctx.shadowBlur = 18;
-      ctx.fillRect(player.x, player.y, player.width, player.height);
-      ctx.shadowBlur = 0;
+
+      ctx.fillRect(10, 12, 22, 12);
+      ctx.fillRect(28, 4, 14, 14);
+      ctx.fillRect(38, 0, 8, 8);
+      ctx.fillRect(4, 16, 10, 6);
+      ctx.fillRect(8, 18, 6, 10);
+      ctx.fillRect(16, 24, 6, 16);
+      ctx.fillRect(30, 24, 6, 16);
+      ctx.fillRect(14, 38, 10, 4);
+      ctx.fillRect(28, 38, 10, 4);
+      ctx.fillRect(32, 18, 10, 4);
+      ctx.fillRect(10, 10, 4, 4);
+
+      ctx.fillStyle = '#10141c';
+      ctx.fillRect(39, 6, 2, 2);
+      ctx.fillRect(24, 16, 2, 2);
+
+      ctx.restore();
     }
 
     function renderObstacles() {
