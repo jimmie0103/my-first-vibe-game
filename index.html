@@ -118,6 +118,9 @@
       color: #b0bbd6;
       text-align: center;
       letter-spacing: 0.08em;
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
     }
 
     .cta span {
@@ -129,6 +132,35 @@
       align-items: center;
       gap: 0.25rem;
       animation: pulse 1.4s ease infinite;
+    }
+
+    .jump-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 1rem 2rem;
+      min-width: min(100%, 320px);
+      font: inherit;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #081018;
+      background: linear-gradient(135deg, #7af0ff 0%, #6fffe1 100%);
+      box-shadow: 0 12px 28px rgba(111, 255, 225, 0.28);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .jump-button:hover,
+    .jump-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(111, 255, 225, 0.38);
+      outline: none;
+    }
+
+    .jump-button:active {
+      transform: translateY(0);
     }
 
     @keyframes pulse {
@@ -161,7 +193,8 @@
     </div>
     <canvas id="runner" width="960" height="400" aria-label="横版跑酷"></canvas>
     <div class="cta">
-      <div class="pulse">按 <span>空格</span> 或 <span>点按屏幕</span> 跳跃 · 避开红色方块</div>
+      <div class="pulse">按 <span>空格</span>、<span>点按屏幕</span> 或点击下方按钮跳跃 · 避开红色方块</div>
+      <button id="jumpButton" class="jump-button" type="button" aria-label="跳跃或重新开始">跳跃 / 重新开始</button>
     </div>
   </main>
 
@@ -170,6 +203,7 @@
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('score');
     const speedEl = document.getElementById('speedLevel');
+    const jumpButton = document.getElementById('jumpButton');
 
     const groundY = canvas.height - 60;
     const player = { x: 80, y: groundY - 40, width: 40, height: 40, vy: 0 };
@@ -214,8 +248,12 @@
     }
 
     function handleJump(event) {
-      if (event.type === 'keydown') {
+      if (event?.type === 'keydown') {
         if (event.code !== 'Space') return;
+        event.preventDefault();
+      }
+
+      if (event?.cancelable) {
         event.preventDefault();
       }
 
@@ -232,6 +270,8 @@
 
     window.addEventListener('keydown', handleJump);
     window.addEventListener('pointerdown', handleJump);
+    jumpButton.addEventListener('click', handleJump);
+    jumpButton.addEventListener('pointerdown', handleJump);
 
     function update(dt) {
       if (!running) return;
@@ -271,7 +311,7 @@
 
       score += dt * 200;
       scoreEl.textContent = String(Math.floor(score)).padStart(4, '0');
-      speedEl.textContent = x;
+      speedEl.textContent = `x${difficulty.toFixed(1)}`;
     }
 
     function drawGround() {
